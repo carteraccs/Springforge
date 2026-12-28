@@ -1,6 +1,8 @@
 # SpringForge
 
-Open-source iPhone home screen management for Linux, with optional Codex MCP integration.
+A fun little vibecoded project for managing your iPhone's home screen on Linux. No Mac required.
+
+Open-source, with optional Codex MCP integration.
 
 **Experimental:** native compilation and physical iOS compatibility have not been verified. Do not apply changes until you have reviewed the layout and backed it up.
 
