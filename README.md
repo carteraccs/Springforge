@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/logo-white.svg">
-  <img src="assets/logo-black.svg" alt="SpringForge logo" width="80" align="right">
+  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.thecarter.xyz/springforge/logo-white.svg">
+  <img src="https://cdn.thecarter.xyz/springforge/logo-black.svg" alt="SpringForge logo" width="80" align="right">
 </picture>
 
 # SpringForge
