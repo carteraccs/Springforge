@@ -1,4 +1,9 @@
 <div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-white.svg">
+    <img src="assets/logo-black.svg" alt="SpringForge" width="96">
+  </picture>
+
   <h1>SpringForge</h1>
   <p>Your iPhone. Your layout. No Mac required.</p>
   <p>A fun little vibecoded project.</p>
