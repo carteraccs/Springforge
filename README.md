@@ -12,7 +12,7 @@ A fun little vibecoded project for organizing your iPhone home screen from Linux
 SpringForge uses libimobiledevice to communicate with SpringBoard over USB. Use the desktop editor to rearrange your apps, or connect an AI agent through MCP to plan a new layout.
 
 > [!WARNING]
-> This is experimental software. Native compilation and compatibility with physical iPhones, including iOS 27, have not yet been verified.
+> SpringForge is experimental. Successfully tested on a physical iPhone running iOS 27.3.1 by the project maintainer. Compatibility with other iOS versions and devices is not yet verified.
 
 ## What you can do
 
