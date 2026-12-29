@@ -1,41 +1,48 @@
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-white.svg">
-    <img src="assets/logo-black.svg" alt="SpringForge" width="96">
-  </picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/logo-white.svg">
+  <img src="assets/logo-black.svg" alt="SpringForge logo" width="80" align="right">
+</picture>
 
-  <h1>SpringForge</h1>
-  <p>Your iPhone. Your layout. No Mac required.</p>
-  <p>A fun little vibecoded project.</p>
-  <a href="https://github.com/carteraccs/Springforge/issues">Issues</a> ·
-  <a href="https://github.com/carteraccs/Springforge/releases">Releases</a> ·
-  <a href="LICENSE">License</a>
-</div>
+# SpringForge
 
-## About
+**Your iPhone. Your layout. No Mac required.**
 
-SpringForge is an experimental, open-source iPhone home screen manager for Linux. It connects to your iPhone over USB and lets you organize your apps without needing a Mac. It also integrates with Codex through MCP.
+A fun little vibecoded project for organizing your iPhone home screen from Linux.
 
-## Features
+SpringForge uses libimobiledevice to communicate with SpringBoard over USB. Use the desktop editor to rearrange your apps, or connect an AI agent through MCP to plan a new layout.
 
-- Visual home screen editor with app icon previews
-- App rearrangement, folder editing and batch layout proposals
-- Limited widget rearrangement
-- Local backups and manual restoration
-- MCP tools for AI-assisted layout planning
-- Explicit confirmation before applying changes
+> [!WARNING]
+> This is experimental software. Native compilation and compatibility with physical iPhones, including iOS 27, have not yet been verified.
 
-## Getting started
+## What you can do
 
-On Fedora:
+| Desktop editor | MCP integration |
+| --- | --- |
+| Rearrange apps across pages | Inspect the current layout |
+| Preview app icons | Propose app groups and folders |
+| Create and edit supported folders | Generate cumulative layout previews |
+| Undo and redo local edits | Review proposed changes before applying |
+| Save and restore local backups | Retrieve installed app icons |
+
+The dock is read-only. Widget rearrangement is limited to compatible existing widgets. Folder creation requires a compatible folder template, and the visual grid is approximate.
+
+## Quick start
+
+Install the dependencies on Fedora:
 
 ```sh
-sudo dnf install gcc make pkgconf-pkg-config libimobiledevice libimobiledevice-utils libimobiledevice-devel libplist-devel usbmuxd python3 python3-tkinter
+sudo dnf install gcc make pkgconf-pkg-config \
+  libimobiledevice libimobiledevice-utils \
+  libimobiledevice-devel libplist-devel usbmuxd \
+  python3 python3-tkinter
+```
+
+Clone and build:
+
+```sh
 git clone https://github.com/carteraccs/Springforge.git
 cd Springforge
 make
-python3 -m venv .venv
-.venv/bin/pip install 'mcp>=1.2,<2'
 ```
 
 Connect one unlocked iPhone over USB and approve the trust prompt.
@@ -48,25 +55,49 @@ python3 gui.py
 
 Stop if the inspected layout differs from your actual phone.
 
-## AI integration
+## Let Codex organize your apps
+
+Set up the optional MCP server:
 
 ```sh
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
 codex mcp add springforge -- "$PWD/.venv/bin/python" "$PWD/server.py"
 ```
 
-Ask Codex to inspect your layout and propose a batch of changes. MCP tools only create previews. Review the preview in the GUI or apply manually:
+Try asking:
+
+> Inspect my iPhone home screen and propose a layout that groups related apps. Don't apply any changes.
+
+MCP tools generate previews, not device writes. Review changes in the desktop editor or explicitly apply a saved preview yourself:
 
 ```sh
 python3 cli.py apply /absolute/path/to/preview.plist --confirm
+```
+
+Restore a compatible local backup:
+
+```sh
 python3 cli.py restore /absolute/path/to/backup.plist --confirm
 ```
 
-## Development
+## Under the hood
 
-SpringForge is experimental. Native compilation, live device operation and iOS 27 compatibility remain unverified. Folder creation requires a compatible existing template; widgets can only be swapped with matching geometry. The visual grid is approximate, and the dock is read-only. Keep local backups private. Do not retry a failed write without inspecting your phone.
+- **C:** native SpringBoard services bridge
+- **Python:** layout validation, editing and backup management
+- **Tkinter:** desktop editor
+- **MCP:** optional agent integration
 
-Run offline tests with `python3 -m unittest discover`.
+Backups stay local. Keep them private, and inspect your phone before retrying any failed write.
 
-## Stay updated
+## Contributing
 
-Report bugs or suggest features through [GitHub Issues](https://github.com/carteraccs/Springforge/issues).
+Bug reports, compatibility testing and pull requests are welcome. Run the offline test suite with:
+
+```sh
+python3 -m unittest discover -v
+```
+
+Licensed under the [MIT License](LICENSE).
+
+[Report an issue](https://github.com/carteraccs/Springforge/issues) · [Releases](https://github.com/carteraccs/Springforge/releases)
